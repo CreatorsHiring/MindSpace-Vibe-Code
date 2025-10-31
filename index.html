@@ -1,0 +1,85 @@
+<html>
+ <head>
+
+ <title>MindEase</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="sidebar.css">
+ <link rel="stylesheet" href="main.css">
+
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+ </head>
+ 
+ <body>
+  <div class="header">
+
+    <div class="left-bar">
+      <p class="headTitle" id="title">MindEase</p>
+    </div>
+
+    <div class="center-bar">
+      <!-- Language dropdown -->
+      <select id="languageSelect" class="langSelect" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+      </select>
+    </div>
+
+  <div class="right-bar">
+
+    <button class ="loginbtn"  id="login">Log In</button>
+    <button class ="signupbtn"  id="signup">Sign Up</button>
+
+  </div>
+
+  </div>
+
+  <div class="side-bar">
+
+    <div class ="content">
+        <p class="dashboard">Dashboard</p>
+    </div>
+
+  </div>
+
+  <div class="bot-content">
+
+    <div class="headerArea">
+
+    <div class="botHeader">
+
+      <div class = "bot-left-header">
+        <p class="botTitle">MindEase</p>
+      </div>
+
+      <div class = "bot-right-header">
+        <p class="botComment">Your best friend</p>
+      </div>  
+
+    </div>
+
+    </div>
+
+    <div class="bot-main-content">
+
+
+
+    </div>
+
+    <div class="input-section">
+        <input type="text" class="input-box" placeholder="Type your message here...">
+        <button class="send-button">Send</button>
+    </div>
+
+  </div>
+
+    <script type = "module" src = "bot.js"></script>
+
+ </body>
+
+</html>
