@@ -1,85 +1,243 @@
-<html>
- <head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace - Your Mental Health Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" fill="url(#gradient1)"/>
+                    <path d="M20 10 C25 10, 28 15, 28 20 C28 25, 25 30, 20 30 C15 30, 12 25, 12 20 C12 15, 15 10, 20 10" stroke="white" stroke-width="2" fill="none"/>
+                    <defs>
+                        <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>MindSpace</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="chat">
+                    <span class="icon">💬</span>
+                    <span>Chat</span>
+                </button>
+                <button class="nav-item" data-view="mood">
+                    <span class="icon">📊</span>
+                    <span>Mood Tracker</span>
+                </button>
+                <button class="nav-item" data-view="resources">
+                    <span class="icon">📚</span>
+                    <span>Resources</span>
+                </button>
+                <button class="nav-item" data-view="journal">
+                    <span class="icon">📝</span>
+                    <span>Journal</span>
+                </button>
+            </nav>
 
- <title>MindEase</title>
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <link rel="stylesheet" href="style.css">
- <link rel="stylesheet" href="sidebar.css">
- <link rel="stylesheet" href="main.css">
+            <div class="sidebar-footer">
+                <div class="emergency-card">
+                    <h3>Need immediate help?</h3>
+                    <p>Crisis Helpline: <strong>91-9820466726</strong></p>
+                    <small>Available 24/7</small>
+                </div>
+            </div>
+        </aside>
 
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat View -->
+            <div class="view active" id="chat-view">
+                <div class="chat-header">
+                    <div class="header-content">
+                        <h2>Your Safe Space</h2>
+                        <p>I'm here to listen without judgment</p>
+                    </div>
+                    <button class="btn-clear" id="clear-chat">
+                        <span>🗑️</span> Clear Chat
+                    </button>
+                </div>
 
- </head>
- 
- <body>
-  <div class="header">
+                <div class="chat-container" id="chat-container">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">🌟</div>
+                        <h3>Welcome to MindSpace</h3>
+                        <p>I'm here to support you. Share what's on your mind, and let's work through it together.</p>
+                        <div class="quick-starters">
+                            <button class="quick-start-btn" data-msg="I'm feeling anxious">😰 Feeling Anxious</button>
+                            <button class="quick-start-btn" data-msg="I'm stressed about work/studies">📚 Work Stress</button>
+                            <button class="quick-start-btn" data-msg="I'm feeling lonely">😔 Feeling Lonely</button>
+                            <button class="quick-start-btn" data-msg="I need motivation">💪 Need Motivation</button>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="left-bar">
-      <p class="headTitle" id="title">MindEase</p>
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="user-input" 
+                            placeholder="Share what's on your mind..." 
+                            rows="1"
+                        ></textarea>
+                        <button id="send-btn" class="btn-send">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mood Tracker View -->
+            <div class="view" id="mood-view">
+                <div class="view-header">
+                    <h2>Mood Tracker</h2>
+                    <p>Track your emotional journey</p>
+                </div>
+                
+                <div class="mood-selector">
+                    <h3>How are you feeling today?</h3>
+                    <div class="mood-options">
+                        <button class="mood-btn" data-mood="amazing">
+                            <span class="mood-emoji">🤩</span>
+                            <span>Amazing</span>
+                        </button>
+                        <button class="mood-btn" data-mood="good">
+                            <span class="mood-emoji">😊</span>
+                            <span>Good</span>
+                        </button>
+                        <button class="mood-btn" data-mood="okay">
+                            <span class="mood-emoji">😐</span>
+                            <span>Okay</span>
+                        </button>
+                        <button class="mood-btn" data-mood="low">
+                            <span class="mood-emoji">😔</span>
+                            <span>Low</span>
+                        </button>
+                        <button class="mood-btn" data-mood="struggling">
+                            <span class="mood-emoji">😢</span>
+                            <span>Struggling</span>
+                        </button>
+                    </div>
+                    <textarea id="mood-note" placeholder="What's contributing to this mood? (optional)" rows="3"></textarea>
+                    <button class="btn-primary" id="save-mood">Save Mood Entry</button>
+                </div>
+
+                <div class="mood-history">
+                    <h3>Your Mood History</h3>
+                    <div id="mood-chart" class="chart-container"></div>
+                    <div id="mood-entries" class="mood-entries-list"></div>
+                </div>
+            </div>
+
+            <!-- Resources View -->
+            <div class="view" id="resources-view">
+                <div class="view-header">
+                    <h2>Mental Health Resources</h2>
+                    <p>Helpful information and support</p>
+                </div>
+
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">🧘‍♀️</div>
+                        <h3>Breathing Exercises</h3>
+                        <p>Simple techniques to calm your mind and reduce anxiety</p>
+                        <button class="btn-resource" onclick="showBreathingExercise()">Try Now</button>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">📞</div>
+                        <h3>Crisis Helplines</h3>
+                        <p>24/7 support when you need it most</p>
+                        <ul class="helpline-list">
+                            <li><strong>National:</strong>91-9820466726</li>
+                            <li><strong>Crisis Text:</strong> Text HOME to 741741</li>
+                            <li><strong>International:</strong> findahelpline.com</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">💭</div>
+                        <h3>Cognitive Techniques</h3>
+                        <p>Challenge negative thoughts and build resilience</p>
+                        <button class="btn-resource" onclick="showCBTTechniques()">Learn More</button>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">🎯</div>
+                        <h3>Self-Care Tips</h3>
+                        <p>Daily practices for mental wellness</p>
+                        <button class="btn-resource" onclick="showSelfCareTips()">Explore</button>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">👥</div>
+                        <h3>Find a Therapist</h3>
+                        <p>Connect with licensed mental health professionals</p>
+                        <ul class="helpline-list">
+                            <li>Psychology Today Directory</li>
+                            <li>BetterHelp (Online Therapy)</li>
+                            <li>Talkspace</li>
+                        </ul>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">📱</div>
+                        <h3>Recommended Apps</h3>
+                        <p>Digital tools for mental wellness</p>
+                        <ul class="helpline-list">
+                            <li>Headspace (Meditation)</li>
+                            <li>Calm (Sleep & Anxiety)</li>
+                            <li>Daylio (Mood Tracking)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journal View -->
+            <div class="view" id="journal-view">
+                <div class="view-header">
+                    <h2>Personal Journal</h2>
+                    <p>A private space for your thoughts</p>
+                </div>
+
+                <div class="journal-editor">
+                    <input type="text" id="journal-title" placeholder="Entry Title (optional)" class="journal-title-input">
+                    <textarea id="journal-content" placeholder="Write your thoughts here..." rows="15"></textarea>
+                    <div class="journal-actions">
+                        <button class="btn-primary" id="save-journal">Save Entry</button>
+                        <button class="btn-secondary" id="new-journal">New Entry</button>
+                    </div>
+                </div>
+
+                <div class="journal-entries">
+                    <h3>Previous Entries</h3>
+                    <div id="journal-list"></div>
+                </div>
+            </div>
+        </main>
     </div>
 
-    <div class="center-bar">
-      <!-- Language dropdown -->
-      <select id="languageSelect" class="langSelect" onchange="changeLanguage()">
-        <option value="en">English</option>
-        <option value="te">తెలుగు (Telugu)</option>
-        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
-        <option value="hi">हिन्दी (Hindi)</option>
-      </select>
+    <!-- Breathing Exercise Modal -->
+    <div id="breathing-modal" class="modal">
+        <div class="modal-content breathing-exercise">
+            <button class="modal-close" onclick="closeBreathingExercise()">&times;</button>
+            <h2>Box Breathing Exercise</h2>
+            <p>Follow the circle</p>
+            <div class="breathing-circle" id="breathing-circle"></div>
+            <div class="breathing-instruction" id="breathing-instruction">Breathe In</div>
+            <button class="btn-secondary" onclick="closeBreathingExercise()">Close</button>
+        </div>
     </div>
 
-  <div class="right-bar">
-
-    <button class ="loginbtn"  id="login">Log In</button>
-    <button class ="signupbtn"  id="signup">Sign Up</button>
-
-  </div>
-
-  </div>
-
-  <div class="side-bar">
-
-    <div class ="content">
-        <p class="dashboard">Dashboard</p>
-    </div>
-
-  </div>
-
-  <div class="bot-content">
-
-    <div class="headerArea">
-
-    <div class="botHeader">
-
-      <div class = "bot-left-header">
-        <p class="botTitle">MindEase</p>
-      </div>
-
-      <div class = "bot-right-header">
-        <p class="botComment">Your best friend</p>
-      </div>  
-
-    </div>
-
-    </div>
-
-    <div class="bot-main-content">
-
-
-
-    </div>
-
-    <div class="input-section">
-        <input type="text" class="input-box" placeholder="Type your message here...">
-        <button class="send-button">Send</button>
-    </div>
-
-  </div>
-
-    <script type = "module" src = "bot.js"></script>
-
- </body>
-
+    <script src="bot.js"></script>
+</body>
 </html>
